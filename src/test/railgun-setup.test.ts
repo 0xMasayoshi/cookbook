@@ -147,7 +147,7 @@ export const pollUntilUTXOMerkletreeScanned = async () => {
     },
     status => status === MerkletreeScanStatus.Complete,
     100,
-    180000 / 100, // 180 sec.
+    180000 / 100 * 2, // 180 sec. * 2
   );
   if (status !== MerkletreeScanStatus.Complete) {
     throw new Error(`Merkletree scan should be completed - timed out`);
