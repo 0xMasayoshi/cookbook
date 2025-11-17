@@ -37,7 +37,7 @@ export const setupTestRPCAndWallets = async (
       chain: {
         chainId,
       },
-      defaultTransactionGasLimit: 30_000_000,
+      // defaultTransactionGasLimit: 30_000_000,
       logging: {
         logger: {
           log: (msg: string) => {

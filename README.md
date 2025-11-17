@@ -11,7 +11,7 @@ See the full Integration Guide [here](https://docs.railgun.org/developer-guide/c
 
 ## Get the Recipe Builder
 
-`yarn add @railgun-community/cookbook`
+`pnpm add @railgun-community/cookbook`
 
 ## Write your own zkApp
 
@@ -101,7 +101,7 @@ await wallet.sendTransaction(transaction);
 
 ## Unit tests
 
-`yarn test` to run tests without RPC Fork.
+`pnpm test` to run tests without RPC Fork.
 
 ## Integration tests with RPC Fork
 
@@ -123,4 +123,4 @@ Make sure to have required env vars for running several integration tests (check
 
 - See [Chainlist](https://chainlist.org/) or [Pokt](https://docs.pokt.network/use/public-rpc/) for public RPC endpoints (however paid RPCs are recommended for stability).
 
-3. Run tests (in another terminal): `env NETWORK_NAME=Ethereum yarn test-fork`.
+3. Run tests (in another terminal): `env NETWORK_NAME=Ethereum pnpm test-fork`.
