@@ -224,3 +224,69 @@ export type ZeroXAPIErrorData = {
     }>;
   };
 }
+
+// Sushi
+export type BaseAPIParamsSushi = {
+  tokenIn: string,
+  tokenOut: string,
+  amount: string
+};
+
+export type QuoteParamsSushi = BaseAPIParamsSushi & {
+  recipient: string;
+  sender: string; // The contract address of the external account that started the transaction. This is only needed if taker is a smart contract.
+  maxSlippage?: number; //Default: 0.005 (0.5%)
+  // excludedSources: "0x_RFQ,Uniswap_V3" // TODO: disable rfq?
+};
+
+export type SushiTransaction = {
+  from: string;
+  to: string;
+  gasPrice: string;
+  data: string;
+  value: string;
+};
+
+export type SushiAllowance = {
+  actual: string; //The taker's current allowance of the spender
+  spender: string; //The address to set the allowance on
+};
+
+export type SushiBalance = {
+  token: string; // The contract address of the sellToken
+  actual: string; // The current balance of the sellToken in the taker address
+  expected: string; // The balance of the sellToken required for the swap to execute successfully
+};
+
+export type sushiIssues = {
+  allowance: SushiAllowance;
+  balance: SushiBalance;
+  simulationIncomplete: boolean; //This is set to true when 0x cannot validate the transaction. This happens when the taker has an insufficient balance of the sellToken and 0x is unable to peform ehanced quote validation with the low balance. Note that this does not necessarily mean that the trade will revert
+  invalidSourcesPassed: string[]; // A list of invalid sources present in excludedSources request. See https://api.0x.org/sources?chainId= with the desired chain's ID for the list of valid sources
+};
+
+export type sushiPriceData = {
+  status: string,
+  tokens: {
+    address: string,
+    symbol: string,
+    name: string,
+    decimals: string
+  }[]
+  tokenFrom: number,
+  tokenTo: number,
+  amountIn: string,
+  assumedAmountOut: string,
+  tx: SushiTransaction;
+};
+
+export type SushiAPIErrorData = {
+  name: string;
+  message: string;
+  data?: {
+    details?: Array<{
+      field: string;
+      reason: string;
+    }>;
+  };
+}
